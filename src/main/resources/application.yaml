@@ -11,4 +11,4 @@ server:
   port: 8081
 
 jwt:
-  secret: minha-chave-secreta-super-segura-com-32-caracteres-2026
+  secret: ${JWT_SECRET}

@@ -2,7 +2,7 @@ package com.gens.agendadortarefas.infraestructure.security;
 
 
 import com.gens.agendadortarefas.business.dto.UsuarioDTO;
-import com.gens.agendadortarefas.infraestructure.client.UsuarioClient;
+import com.gens.agendadortarefas.infraestructure.clients.UsuarioClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
