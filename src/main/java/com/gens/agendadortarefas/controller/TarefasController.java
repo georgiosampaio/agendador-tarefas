@@ -1,7 +1,7 @@
 package com.gens.agendadortarefas.controller;
 
 import com.gens.agendadortarefas.business.TarefasService;
-import com.gens.agendadortarefas.business.dto.TarefasDTO;
+import com.gens.agendadortarefas.business.dto.TarefasDTORecord;
 import com.gens.agendadortarefas.infraestructure.enuns.StatusNotificacaoEnum;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -19,20 +19,20 @@ public class TarefasController {
     private final TarefasService tarefasService;
 
     @PostMapping
-    public ResponseEntity<TarefasDTO> criarTarefa(@RequestHeader("Authorization") String token,
-                                                  @RequestBody TarefasDTO tarefasDTO) {
+    public ResponseEntity<TarefasDTORecord> criarTarefa(@RequestHeader("Authorization") String token,
+                                                  @RequestBody  TarefasDTORecord tarefasDTO) {
 
         return ResponseEntity.ok(tarefasService.gravarTarefa(token, tarefasDTO));
     }
 
     @GetMapping("/eventos")
-    public ResponseEntity<List<TarefasDTO>> buscarTarefasPorPeriodo(@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataInicio,
+    public ResponseEntity<List<TarefasDTORecord>> buscarTarefasPorPeriodo(@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataInicio,
                                                                     @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataFim) {
         return ResponseEntity.ok(tarefasService.buscarTarefasPorPeriodo(dataInicio, dataFim));
     }
 
     @GetMapping
-    public ResponseEntity<List<TarefasDTO>> buscarTarefasPorEmail(@RequestHeader("Authorization") String token) {
+    public ResponseEntity<List<TarefasDTORecord>> buscarTarefasPorEmail(@RequestHeader("Authorization") String token) {
         return ResponseEntity.ok(tarefasService.buscasTarefasEmail(token));
     }
 
@@ -43,14 +43,14 @@ public class TarefasController {
     }
 
     @PatchMapping
-    public ResponseEntity<TarefasDTO> atualizarStatusTarefa(@RequestParam String id,
+    public ResponseEntity<TarefasDTORecord> atualizarStatusTarefa(@RequestParam String id,
                                                             @RequestParam("novoStatus") StatusNotificacaoEnum novoStatus) {
         return ResponseEntity.ok(tarefasService.atualizarStatusTarefa(id, novoStatus));
     }
 
     @PutMapping
-    public ResponseEntity<TarefasDTO> atualizarTaresfaId(@RequestParam("id") String id,
-                                                         @RequestBody TarefasDTO tarefasDTO) {
+    public ResponseEntity<TarefasDTORecord> atualizarTaresfaId(@RequestParam("id") String id,
+                                                         @RequestBody  TarefasDTORecord tarefasDTO) {
         return ResponseEntity.ok(tarefasService.updateTarefasId(id, tarefasDTO));
     }
 
