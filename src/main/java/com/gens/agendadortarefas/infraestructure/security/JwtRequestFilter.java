@@ -31,9 +31,10 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 
         // Obtém o valor do header "Authorization" da requisição
         final String authorizationHeader = request.getHeader("Authorization");
-
+        System.out.println("HEADER RECEBIDO: [" + authorizationHeader + "]");
         // Verifica se o cabeçalho existe e começa com "Bearer "
         if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
+
             // Extrai o token JWT do cabeçalho
             final String token = authorizationHeader.substring(7);
             // Extrai o nome de usuário do token JWT

@@ -1,4 +1,4 @@
-package com.gens.agendadortarefas.infraestructure.client;
+package com.gens.agendadortarefas.infraestructure.clients;
 
 import com.gens.agendadortarefas.business.dto.UsuarioDTO;
 import org.springframework.cloud.openfeign.FeignClient;

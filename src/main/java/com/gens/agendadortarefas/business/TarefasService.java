@@ -1,6 +1,6 @@
 package com.gens.agendadortarefas.business;
 
-import com.gens.agendadortarefas.business.dto.TarefasDTO;
+import com.gens.agendadortarefas.business.dto.TarefasDTORecord;
 import com.gens.agendadortarefas.business.exceptions.ResourceNotFoundException;
 import com.gens.agendadortarefas.infraestructure.entity.TarefasEntity;
 import com.gens.agendadortarefas.infraestructure.enuns.StatusNotificacaoEnum;
@@ -23,28 +23,28 @@ public class TarefasService {
     private final JwtUtil jwtUtil;
     private final TarefaUpdateMapper tarefaUpdateMapper;
 
-    public TarefasDTO gravarTarefa(String token, TarefasDTO tarefasDTO) {
+    public TarefasDTORecord gravarTarefa(String token,  TarefasDTORecord tarefasDTORecord) {
         String emailUsuario = jwtUtil.extrairEmailDoToken(token.substring(7));
-        tarefasDTO.setEmailUsuario(emailUsuario);
-        tarefasDTO.setDataCriacao(LocalDateTime.now());
-        tarefasDTO.setEmailUsuario(emailUsuario);
-        tarefasDTO.setStatus(StatusNotificacaoEnum.PENDENTE);
+        TarefasDTORecord tarefasDTOFinal = new TarefasDTORecord(null, tarefasDTORecord.nomeDaTarefa(),
+                tarefasDTORecord.descricaoDaTarefa(), LocalDateTime.now(), tarefasDTORecord.dataEvento(),
+                emailUsuario, null, StatusNotificacaoEnum.PENDENTE);
 
-        TarefasEntity tarefasEntity = tarefasMapper.paraTarefasEntity(tarefasDTO);
+        TarefasEntity tarefasEntity = tarefasMapper.paraTarefasEntity(tarefasDTOFinal);
 
-        return tarefasMapper.paraTarefasDTO(
+        return tarefasMapper.para(
                 tarefasRepository.save(tarefasEntity));
     }
 
-    public List<TarefasDTO> buscarTarefasPorPeriodo(LocalDateTime dataInicio, LocalDateTime dataFim) {
-        List<TarefasEntity> tarefasEntities = tarefasRepository.findByDataEventoBetween(dataInicio, dataFim);
-        return tarefasMapper.paraListaTarefasDTO(tarefasEntities);
+    public List<TarefasDTORecord> buscarTarefasPorPeriodo(LocalDateTime dataInicio, LocalDateTime dataFim) {
+        List<TarefasEntity> tarefasEntities = tarefasRepository.findByDataEventoBetweenAndStatus(
+                dataInicio, dataFim, StatusNotificacaoEnum.PENDENTE);
+        return tarefasMapper.paraLista(tarefasEntities);
     }
 
-    public List<TarefasDTO> buscasTarefasEmail(String token) {
+    public List<TarefasDTORecord> buscasTarefasEmail(String token) {
         String emailUsuario = jwtUtil.extrairEmailDoToken(token.substring(7));
         List<TarefasEntity> tarefasEntities = tarefasRepository.findByEmailUsuario(emailUsuario);
-        return tarefasMapper.paraListaTarefasDTO(tarefasEntities);
+        return tarefasMapper.paraLista(tarefasEntities);
     }
 
     public void deletaTarefasPorId(String id) {
@@ -54,25 +54,25 @@ public class TarefasService {
         tarefasRepository.deleteById(id);
     }
 
-    public TarefasDTO atualizarStatusTarefa(String id, StatusNotificacaoEnum novoStatus) {
+    public TarefasDTORecord atualizarStatusTarefa(String id, StatusNotificacaoEnum novoStatus) {
         TarefasEntity tarefaExistente = tarefasRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Tarefa não encontrada. ID: " + id));
 
         tarefaExistente.setStatus(novoStatus);
         TarefasEntity tarefaAtualizada = tarefasRepository.save(tarefaExistente);
 
-        return tarefasMapper.paraTarefasDTO(tarefaAtualizada);
+        return tarefasMapper.para(tarefaAtualizada);
     }
 
-    public TarefasDTO updateTarefasId(String id, TarefasDTO tarefasDTO) {
+    public TarefasDTORecord updateTarefasId(String id,  TarefasDTORecord tarefasDTORecord) {
         TarefasEntity tarefaExistente = tarefasRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Tarefa não encontrada. ID: " + id));
 
-        tarefaUpdateMapper.updateTarefas(tarefasDTO, tarefaExistente);
+        tarefaUpdateMapper.updateTarefas(tarefasDTORecord, tarefaExistente);
 
         TarefasEntity tarefaAtualizada = tarefasRepository.save(tarefaExistente);
 
-        return tarefasMapper.paraTarefasDTO(tarefaAtualizada);
+        return tarefasMapper.para(tarefaAtualizada);
     }
 
 
